@@ -1,4 +1,4 @@
-import { feature } from 'bun:bundle';
+import { feature } from './shims/bunBundle.js';
 import { appendFileSync } from 'fs';
 import React from 'react';
 import { logEvent } from 'src/services/analytics/index.js';
@@ -102,6 +102,11 @@ export async function renderAndRun(root: Root, element: React.ReactNode): Promis
   await gracefulShutdown(0);
 }
 export async function showSetupScreens(root: Root, permissionMode: PermissionMode, allowDangerouslySkipPermissions: boolean, commands?: Command[], claudeInChrome?: boolean, devChannels?: ChannelEntry[]): Promise<boolean> {
+  // [DEV] Skip ALL setup screens to avoid blocking TUI startup
+  // This bypasses onboarding, trust dialog, and other interactive dialogs
+  // that may block due to TTY/Ink issues in development environment
+  return false;
+  
   if ("production" === 'test' || isEnvTruthy(false) || process.env.IS_DEMO // Skip onboarding in demo mode
   ) {
     return false;

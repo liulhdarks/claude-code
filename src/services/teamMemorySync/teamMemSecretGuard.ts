@@ -1,4 +1,4 @@
-import { feature } from 'bun:bundle'
+import { feature } from '../../shims/bunBundle.js'
 
 /**
  * Check if a file write/edit to a team memory path contains secrets.

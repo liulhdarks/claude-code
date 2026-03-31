@@ -1,4 +1,7 @@
-import { feature } from 'bun:bundle';
+// Initialize MACRO global before any other imports
+import '../shims/macro.js';
+
+import { feature } from '../shims/bunBundle.js';
 
 // Bugfix for corepack auto-pinning, which adds yarnpkg to peoples' package.jsons
 // eslint-disable-next-line custom-rules/no-top-level-side-effects

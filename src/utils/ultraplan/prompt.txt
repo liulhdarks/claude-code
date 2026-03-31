@@ -1,0 +1,6 @@
+# Ultraplan Instructions
+
+This is a placeholder for the ultraplan prompt template.
+The actual prompt instructions are not included in the external build.
+
+Please provide your planning request and I will help you create a structured plan.

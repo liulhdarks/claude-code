@@ -405,6 +405,12 @@ const reconciler = createReconciler<
   supportsMutation: true,
   supportsPersistence: false,
   supportsHydration: false,
+  // Enable microtask scheduling for useEffectEvent support (React 19)
+  supportsMicrotasks: true,
+  scheduleMicrotask:
+    typeof queueMicrotask === 'function'
+      ? queueMicrotask
+      : (callback: () => void) => Promise.resolve().then(callback),
   scheduleTimeout: setTimeout,
   cancelTimeout: clearTimeout,
   noTimeout: -1,

@@ -1,4 +1,4 @@
-import { feature } from 'bun:bundle'
+import { feature } from '../shims/bunBundle.js'
 import type { WriteFileOptions } from 'fs'
 import {
   closeSync,

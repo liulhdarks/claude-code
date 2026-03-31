@@ -131,7 +131,8 @@ export async function createRoot({
   stdin = process.stdin,
   stderr = process.stderr,
   exitOnCtrlC = true,
-  patchConsole = true,
+  // [DEV] Disable patchConsole to keep console.error output visible for debugging
+  patchConsole = false,
   onFrame,
 }: RenderOptions = {}): Promise<Root> {
   // See wrappedRender — preserve microtask boundary from the old WASM await.

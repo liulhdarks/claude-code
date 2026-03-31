@@ -1756,3 +1756,15 @@ export function setPromptId(id: string | null): void {
   STATE.promptId = id
 }
 
+// isReplBridgeActive is only available in ant (internal) builds
+// For external builds, always return false
+export function isReplBridgeActive(): boolean {
+  return (STATE as { replBridgeActive?: boolean }).replBridgeActive ?? false
+}
+
+export function setReplBridgeActive(value: boolean): void {
+  if ('replBridgeActive' in STATE) {
+    ;(STATE as { replBridgeActive: boolean }).replBridgeActive = value
+  }
+}
+
